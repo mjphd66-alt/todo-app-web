@@ -10,16 +10,14 @@ import { useAuthStore } from '@/lib/store';
 
 export default function RegisterPage() {
   const router = useRouter();
-  const { register, isLoading, error, clearError, isAuthenticated } = useAuthStore();
+  const { register, isLoading, error, isAuthenticated } = useAuthStore();
 
   const [registerType, setRegisterType] = useState<'phone' | 'email'>('phone');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
-  const [code, setCode] = useState('');
   const [nickname, setNickname] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [codeSending, setCodeSending] = useState(false);
 
   // Redirect if already authenticated
   if (isAuthenticated) {
@@ -27,24 +25,19 @@ export default function RegisterPage() {
     return null;
   }
 
-  const handleSendCode = async () => {
-    setCodeSending(true);
-    // Simulate sending code
-    setTimeout(() => {
-      setCodeSending(false);
-      alert('验证码已发送');
-    }, 1000);
-  };
-
   const handleRegister = async () => {
+    if (!password) {
+      useAuthStore.setState({ error: '请输入密码' });
+      return;
+    }
     if (password !== confirmPassword) {
       useAuthStore.setState({ error: '两次密码不一致' });
       return;
     }
 
     const data = registerType === 'phone'
-      ? { phone, password, nickname, code }
-      : { email, password, nickname, code };
+      ? { phone, password, nickname }
+      : { email, password, nickname };
 
     await register(data);
     if (useAuthStore.getState().isAuthenticated) {
@@ -109,33 +102,11 @@ export default function RegisterPage() {
             />
           )}
 
-          {/* Verification code */}
-          <div className="mt-4 flex gap-3">
-            <div className="flex-1">
-              <Input
-                placeholder="验证码"
-                value={code}
-                onChange={setCode}
-                type="number"
-                maxLength={6}
-              />
-            </div>
-            <Button
-              variant="outline"
-              size="small"
-              loading={codeSending}
-              onClick={handleSendCode}
-              className="w-24"
-            >
-              获取验证码
-            </Button>
-          </div>
-
           {/* Nickname */}
           <div className="mt-4">
             <Input
               label="昵称"
-              placeholder="请输入昵称"
+              placeholder="请输入昵称（可选）"
               value={nickname}
               onChange={setNickname}
               icon={<User size={20} />}
