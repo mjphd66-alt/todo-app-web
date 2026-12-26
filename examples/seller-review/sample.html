@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>你会放行这份贴纸包吗？ · 汐灯工作台</title>
+<title>这份贴纸包，能发吗？ · 汐灯工作台</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#173437;--dim:#526969;--pine:#075c53;--sea:#dcefe7;--line:#d7e1da;--warn:#9b421a;--paper:#fffef9;color:var(--ink);background:#f2f4ee;font:16px/1.65 "Microsoft YaHei","PingFang SC",sans-serif}
@@ -54,14 +54,44 @@ pre{padding:15px;border-radius:10px;background:#f1f4ee;margin:12px 0}
 footer{margin-top:24px;padding-top:13px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
 @media(max-width:810px){.grid{grid-template-columns:1fr}.hero svg{width:135px}.card{padding:17px}main{padding:16px}.hero{padding:22px}.row{gap:7px}}
 @media(max-width:560px){.hero svg{display:none}button{font-size:14px;padding:8px 10px}input,textarea,select{font-size:16px}main{padding:13px}header small{font-size:12px}.hero{padding:20px}.card{padding:16px}header{margin-bottom:13px}h2{font-size:19px}}
+
+.three,.pair{display:grid;gap:16px;margin-top:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{padding:20px}
+.case{display:flex;flex-direction:column;align-items:stretch}
+.case h3{margin-bottom:9px}
+.case>p{flex:1}
+.case .row{margin-top:18px}
+.case button{flex:1;padding-inline:7px;font-size:14px}
+.sheet{border-top:4px solid var(--pine)}
+.hold{border-top-color:#ae5527}
+.sheet h3{font-size:21px;margin-top:12px}
+.sheet p{font-size:15px}
+.sheet blockquote{margin:10px 0 0;background:#eef4ef;padding:13px 16px;border-radius:10px;font-size:14px;white-space:pre-wrap;line-height:1.8}
+.hold blockquote{background:#faf0e5}
+#end,#briefs,#feedback,#summary{margin-top:20px;scroll-margin-top:15px}
+#briefs{border-top:1px solid #bdcdc4;padding-top:25px}
+#end{background:#e7eee5}
+#feedback{padding:22px}
+.inc{padding:12px 0 0}
+#response{margin-top:16px}
+#copyState{font-size:14px;color:var(--pine);margin:8px 0}
+#receipt{user-select:all;font-size:15px}
+#choices button{flex:1}
+#skip{font-weight:500}
+h3+small{display:block}
+button[aria-pressed=false]{background:#fff}
+button:focus-visible{z-index:1}
+@media(max-width:900px){.three{grid-template-columns:1fr}.case button{flex:none;padding-inline:14px}.case .row{margin-top:12px}}
+@media(max-width:720px){.pair{grid-template-columns:1fr}.card,#feedback{padding:16px}#choices{display:grid;grid-template-columns:1fr}.case>p{font-size:15px}.sheet h3{font-size:19px}#end,#briefs,#feedback,#summary{margin-top:14px}.three,.pair{gap:11px}}
 </style>
 </head>
 <body>
 <main>
-<header><b><span class="mark">汐</span>汐灯工作台</b><small>数字商品复核　/　免费样张 1.0</small></header>
+<header><b><span class="mark">汐</span>汐灯工作台</b><small>数字商品复核　/　免费样张 2.0</small></header>
 <noscript>请用允许 JavaScript 的桌面浏览器离线打开本文件。</noscript>
 <section class="hero">
-<div><div class="eyebrow">三步试演　／　约 2 分钟</div><h1>你会放行这份贴纸包吗？</h1><p>以买家的身份读一遍商品页，再对照待发文件。三处都判断后，看看哪些问题需要先拦下。全程离线，刷新即重来。</p></div>
+<div><div class="eyebrow">汐灯港 · 手帐贴纸　／　虚构演练</div><h1>这份贴纸包，能发吗？</h1><p>用买家的眼光判断三项，再看错包如何交给下一位处理。答错也能看完，不用注册、付款或交回执。</p></div>
 <svg aria-hidden="true" viewBox="0 0 210 130" fill="none">
 <circle cx="143" cy="51" r="41" fill="#ffc78b"/>
 <path d="M43 56 5 69 9 50ZM82 46 183 11 195 30Z" fill="#ffe6b9" opacity=".45"/>
@@ -74,59 +104,85 @@ footer{margin-top:24px;padding-top:13px;border-top:1px solid var(--line);font-si
 <path d="M126 62Q132 57 140 66 143 56 151 56M160 40Q166 37 169 43 172 36 178 37" stroke="#174649" stroke-width="2.5" stroke-linecap="round"/>
 </svg>
 </section>
-<div class="grid">
-<div class="stack">
-<section class="card">
-<div class="between"><h2>汐灯港 · 手帐贴纸</h2><span class="badge">虚构商品 · 无真实订单</span></div>
-<p>样图有 3 枚带水印的缩略图。商品页承诺一次付 8 美元，获得 24 枚透明 PNG 和一份许可说明。限个人手帐使用，不可转售，无源文件。</p>
+<section id="summary" class="card">
+<div class="between"><h2>商品页承诺</h2><span class="badge">贴纸模拟价　USD 8</span></div>
+<p>样图只展示 3 枚带水印的缩略图。一次性购买可得 24 枚透明无水印 PNG 和一份许可说明。限个人手帐使用，不可转售，不交源文件。</p>
 </section>
-<div id="checks" class="stack"></div>
-<section class="card" aria-live="polite">
-<h2 id="result">先核对，再放行</h2>
+<div id="checks" class="three"></div>
+<section class="card" id="end">
+<div class="between"><h2 id="result" aria-live="polite"></h2><button id="again">重新演练</button></div>
 <progress id="bar" max="3" value="0" aria-label="已判断"></progress>
-<p id="advice">每项选一次。证据不足时先暂停。</p>
-<div class="row"><button id="again">重新演练</button></div>
+<p class="help" id="advice"></p>
 </section>
-</div>
-<aside class="stack">
-<section class="card">
-<div class="eyebrow dim">本次试用</div>
-<h2>免费可反复演练</h2>
-<p class="help">无需登录，不保存答案，不接触日常任务。仅供个人评估，不含可出售的贴纸文件。</p>
+<div id="after" hidden>
+<section id="briefs" aria-labelledby="briefTitle">
+<h2 id="briefTitle">同一份错包，两次交接</h2>
+<p class="help">以下是虚构演练。底色框内逐行摘自完整版交接稿。分工和操作经过单独说明，由卖家自己执行。</p>
+<div class="pair">
+<article class="card sheet hold">
+<span class="badge warn">第一次交接　/　暂停</span>
+<h3>水印没换，买家也取不到</h3>
+<p>店主先停发并隔离旧包。打包人换掉 3 枚水印图，另存新版。店主修正权限后交给复核人，尚缺买家视角的试取结果。</p>
 <hr>
-<h3>想换成自己的商品？</h3>
-<p>完整包可以为每次上新单独留档，处理错包后的复测与补发，生成剔除私注的交接稿，区分送达和签收。</p>
-<div class="note">完整包试探价 <b>5 美元（USD）一次性</b>，单店内部使用。价格未生效，尚未开放付款。渠道、税费和售后条款待核实。</div>
-</section>
-<section class="card" id="feedback">
-<h2>告诉提供者你的选择</h2>
-<p class="help" id="unlock">完成左侧或上方三次判断即可自愿生成回执。</p>
-<div id="vote" hidden>
-<label>如果完整包按 5 美元提供
-<select id="intent">
-<option value="">请自行选择</option>
-<option value="TRY">只体验，暂不考虑</option>
-<option value="ASK">想先询价或了解条件</option>
-<option value="YES">愿意按 5 美元购买一次</option>
-</select></label>
-<label>最想解决的问题
-<select id="need">
-<option value="NA">不指定</option>
-<option value="FILE">错发或漏发</option>
-<option value="RIGHT">许可或价格说不清</option>
-<option value="ACCESS">取件失败与补发</option>
-<option value="PROOF">交接和签收</option>
-</select></label>
-<p class="help">回执仅含版本、随机试用码、三次判断、价格、选择和痛点。可以更改，刷新会换码。意向不构成订单或付款承诺。</p>
-<pre id="receipt">选择后在这里预览</pre>
-<button id="copy" class="primary" disabled>复制回执</button>
-<p role="status" id="copied"></p>
+<small>虚构稿摘录　·　首次交付</small>
+<blockquote id="blocked">流程 / 首次交付
+结论 / 暂停放行或继续发送。先处理未通过项，再复测。
+签收依据 / 未验证
+未通过 / 版本、数量与内容、脱离店主权限试取</blockquote>
+</article>
+<article class="card sheet">
+<span class="badge">第二次交接　/　待签收</span>
+<h3>新版已补发，谁来确认收件？</h3>
+<p>复核人以无编辑权限的买家身份试取新版，解压后打开首末两枚核对。店主核对原单后经原渠道补发。客服接手，等买家明确确认或核对签收记录。下载记录还不够。</p>
+<hr>
+<small>虚构稿摘录　·　补发</small>
+<blockquote id="pending">流程 / 补发
+结论 / 已核对交付记录，等待签收证据。
+签收依据 / 未验证
+未通过 / 无
+未验证 / 签收证据</blockquote>
+</article>
 </div>
-<p class="help">不会自动发送。若取样渠道允许反馈，可自行将这一行回给原提供者。请勿附上姓名、订单、链接或联系方式。</p>
 </section>
-</aside>
+<section class="card" style="margin-top:18px">
+<h2>换成你自己的商品</h2>
+<div class="pair">
+<div><h3>这份免费样张</h3>
+<p>可反复判断这 3 项、看两份只读摘录。刷新会清空本轮，不录入你的商品。没有真实贴纸、订单或签收。</p></div>
+<div><h3>完整版 · 拟一次性 USD 5</h3>
+<p>每件商品都能从空白复核单开始，分别保存上架前 7 项和交付后 3 项。错发后清空旧结论再验，生成仅含固定字段的交接文字，可复制或保存 TXT，私注不进稿。</p></div>
 </div>
-<footer>样张 1.0　·　仅模拟判断，未读取任何店铺或买家文件。若浏览器禁用复制，可手动选取回执。</footer>
+<p class="help inc">完整版拟供单店内部使用，限单人单窗口。数据保存在当前浏览器本机，换路径或清缓存可能丢失。需要自己核验、处理和发送，不接店铺、不自动查包或派单。</p>
+</section>
+<section id="feedback" class="card">
+<div class="between"><h2>你会怎么选？</h2><span class="badge">自愿反馈 · 可以跳过</span></div>
+<p><b>复核工具拟一次性 USD 5</b>。USD 8 只是虚构贴纸的售价。工具价格未生效，尚未开放收款，渠道、税费及售后待确认。选择不构成订单或承诺。</p>
+<div id="choices" class="row" role="group" aria-label="工具使用意向">
+<button data-choice="TRY" aria-pressed="false">只体验</button>
+<button data-choice="ASK" aria-pressed="false">想问使用条件</button>
+<button data-choice="YES" aria-pressed="false">愿付一次性 USD 5</button>
+</div>
+<div id="response" hidden>
+<label>最影响选择的一点（可不选）
+<select id="reason">
+<option value="NA">不填写</option>
+<option value="ENOUGH">免费示例已够用</option>
+<option value="REUSE">想给多件商品分开保存</option>
+<option value="HANDOFF">需要补发复核与交接稿</option>
+<option value="LIMIT">担心使用限制或价格</option>
+<option value="UNCLEAR">还没看懂完整包能多做什么</option>
+</select></label>
+<p class="help inc">仅含版本、随机试用码、三次判断、拟议价格、意向和所选原因。可修改选择，重新演练会换码。</p>
+<pre id="receipt"></pre>
+<button id="copy">复制这一行</button>
+<div id="copyState" role="status"></div>
+</div>
+<p class="help inc">页面不联网，不会自动发送。可不发回执，直接关页。若原取样渠道允许反馈，可自行只回这一行，无需附上姓名、联系方式、订单或链接。复制失败可手动选取整行。</p>
+<div class="row"><button id="skip">跳过反馈，保留示例</button></div>
+</section>
+<div id="skipped" class="note" hidden>已跳过，未发送任何内容。两份示例仍可查看。 <button id="back">重新选择</button></div>
+</div>
+<footer>汐灯工作台　·　免费样张 2.0　/　仅供个人评估。可离线重试，关闭页面即可退出。</footer>
 </main>
 <script>
 'use strict';
@@ -136,16 +192,17 @@ const cases = [
   ['价格与许可','结算预览为 8 美元，一次性收费。包中说明写明仅供个人手帐、禁止转售，不含源文件。',true,'这一项可以通过。结算、商品页和包内许可相符，其他检查仍要单独做。'],
   ['买家能否拿到','店主能下载。换成没有编辑权限的测试身份，取件页却要求向店主申请访问。',false,'暂停。退回上次验证的买家权限，重新试取、解压及打开。已发错时先核实原订单，只通过获准渠道补发。']
 ];
-let answers = [], code = '';
+let answers = [], code = '', intent = '';
 function reset() {
   code = Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b.toString(16).padStart(2,'0')).join('').toUpperCase();
   answers = ['-','-','-'];
-  $('intent').value = '';
-  $('need').value = 'NA';
+  clearChoice();
+  $('skipped').hidden = true;
+  $('feedback').hidden = false;
   $('checks').replaceChildren();
   cases.forEach(([title, observation, pass, reason], i) => {
     const block = document.createElement('section');
-    block.className = 'card';
+    block.className = 'card case';
     block.innerHTML = '<h3>0'+(i+1)+'　'+title+'</h3><p>'+observation+'</p>'+
       '<div class="row"><button aria-pressed="false">通过这项</button><button class="fail" aria-pressed="false">暂停处理</button></div>'+
       '<div aria-live="polite"></div>';
@@ -163,29 +220,56 @@ function reset() {
   });
   update();
 }
-function update() {
-  const count = answers.filter(a => a !== '-').length;
-  $('bar').value = count;
-  $('result').textContent = count < 3 ? '已判断 '+count+' / 3' : '复核结论　暂停发货';
-  $('advice').textContent = count < 3 ? '每项选一次。证据不足时先暂停。' :
-    '水印和取件权限都有问题。撤回本次候选包，保留上一版，修正后从买家入口重测，再决定是否放行。下方或右侧可自愿反馈。';
-  $('vote').hidden = count < 3;
-  $('unlock').hidden = count === 3;
-  const ready = count === 3 && $('intent').value !== '';
-  $('copy').disabled = !ready;
-  $('copied').textContent = '';
-  $('receipt').textContent = ready ?
-    ['TD1',code,answers.join(''),'USD5',$('intent').value,$('need').value].join('-') : '选择后在这里预览';
+function clearChoice() {
+  intent = '';
+  $('reason').value = 'NA';
 }
+function update() {
+  const done = answers.filter(a => a !== '-').length;
+  $('bar').value = done;
+  $('result').textContent = done < 3 ? '已判断 '+done+' / 3' : '先停发，再复测';
+  $('advice').textContent = done < 3 ? '每项选择一次，答完就能看到两份交接结果。可随时改选。' :
+    '两处风险都需要处理。换掉水印图，还要确认买家能拿到新版。往下看两次交接。';
+  $('after').hidden = done < 3;
+  document.querySelectorAll('[data-choice]').forEach(b =>
+    b.setAttribute('aria-pressed',String(b.dataset.choice === intent)));
+  $('response').hidden = !intent;
+  $('copyState').textContent = '';
+  $('receipt').textContent = intent ?
+    ['TD2',code,answers.join(''),'USD5',intent,$('reason').value].join('-') : '';
+}
+document.querySelectorAll('[data-choice]').forEach(b => {
+  b.onclick = () => { intent = b.dataset.choice; update(); };
+});
 $('copy').onclick = async () => {
+  const text = $('receipt').textContent;
+  if (!text) return;
   try {
-    await navigator.clipboard.writeText($('receipt').textContent);
-    $('copied').textContent = '已复制，尚未发送。';
+    await navigator.clipboard.writeText(text);
+    if ($('receipt').textContent === text) $('copyState').textContent = '已复制，尚未发送。';
   } catch {
-    $('copied').textContent = '复制受限，请手动选取并复制上方整行。';
+    if ($('receipt').textContent !== text) return;
+    $('copyState').textContent = '复制受限。请手动选取上方整行，再按 Ctrl+C 或长按复制。';
+    const range = document.createRange();
+    range.selectNodeContents($('receipt'));
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
   }
 };
-$('intent').onchange = $('need').onchange = update;
+$('reason').onchange = update;
+$('skip').onclick = () => {
+  clearChoice();
+  update();
+  $('feedback').hidden = true;
+  $('skipped').hidden = false;
+  $('back').focus();
+};
+$('back').onclick = () => {
+  $('skipped').hidden = true;
+  $('feedback').hidden = false;
+  document.querySelector('[data-choice]').focus();
+};
 $('again').onclick = () => { reset(); window.scrollTo(0,0); };
 reset();
 </script>
